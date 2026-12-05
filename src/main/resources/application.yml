@@ -39,6 +39,11 @@ spring:
       max-lifetime: 600000
       keepalive-time: 0
 
+  jooq:
+    # without it the dialect is detected by a connection at startup; if the database is unreachable then
+    # (e.g. Neon is waking up), jOOQ falls back to DEFAULT and every INSERT/UPDATE renders invalid SQL
+    sql-dialect: postgres
+
 telegram:
   webhook-path: ${SERVER_URL}
   bot-name: ${BOT_NAME}
